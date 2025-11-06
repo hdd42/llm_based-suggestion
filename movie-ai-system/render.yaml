@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: movie-ai-system
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPEN_AI_KEY
+        sync: false  # Will be set manually in Render dashboard
